@@ -21,15 +21,29 @@ public class Adventurer : ActionStack
 
     private CharacterController controller;
 
-    public static CharacterController Controller => Controller;
+    public CharacterController Controller => controller;
 
     private void Awake()
     {
         instance = this;
+        controller = GetComponent<CharacterController>();
     }
 
     public void Start()
     {
         PushAction(new DefaultMovement(this));
+    }
+
+    private void OnGUI()
+    {
+        Rect r1 = new Rect(10, 10, 600, 64);
+        Rect r2 = new Rect(10, 40, 600, 64);
+
+        GUIStyle style = new GUIStyle(GUI.skin.label);
+        style.fontSize = 30;
+        style.fontStyle = FontStyle.Bold;
+
+        GUI.Label(r1, "W to Move", style);
+        GUI.Label(r2, "A & D to Rotate", style);
     }
 }
