@@ -38,6 +38,12 @@ namespace Actions
             // move
             Vector3 movement = Adventurer.transform.forward * speed * Time.deltaTime * MOVE_SPEED;
             Adventurer.Controller.Move(movement + gravityVelocity);
+
+            if (Input.GetKey(KeyCode.E))
+            {
+                if (Adventurer.nearestInteractable == null) return;
+                Adventurer.nearestInteractable.PerformInteraction();
+            }
         }
 
         public override bool IsDone()
